@@ -24,12 +24,13 @@ const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
+   <BrowserRouter>
     <AuthProvider>
       <CartProvider>
         <TooltipProvider>
           <Toaster />
           <Sonner />
-          <BrowserRouter>
+          
             <Routes>
               {/* Public routes */}
               <Route path="/" element={<Index />} />
@@ -92,10 +93,11 @@ const App = () => (
               {/* Catch-all */}
               <Route path="*" element={<NotFound />} />
             </Routes>
-          </BrowserRouter>
+          
         </TooltipProvider>
       </CartProvider>
     </AuthProvider>
+   </BrowserRouter>
   </QueryClientProvider>
 );
 
